@@ -97,8 +97,50 @@ bash installer/release.sh
 
 The installer tests simulate device operations with temporary files. The migration test expects the prior development ZIP as described above. Only distribute the reviewed installer archive and checksum. Keep the adjacent ZMarkable Data directory private.
 
-## License
+## Credits and licenses
+
+ZMarkable runs on **[Zephyr OS](https://www.zephyrproject.org/)**. Its kernel schedules pen input, display updates and background work. Zephyr also provides the device drivers, power management and networking that connect the tablet to ZMarkable Web.
+
+The tables below cover the components shipped in [ZMarkable Installer v0.7.0 for Apple Silicon](https://github.com/q-a-z/ZMarkable/releases/tag/v0.7.0), including the firmware payload. See [Build requirements](#build-requirements) for development tools and files supplied by the tablet.
+
+### System and connectivity
+
+| Component | Role | License or notice |
+| --- | --- | --- |
+| Zephyr OS 4.5.0 | Kernel, drivers, USB, Bluetooth, TCP/IP and SSH | [Apache-2.0](https://github.com/zephyrproject-rtos/zephyr/blob/41d10b59730406bbab4ca9f1fbbe9e96aafb4966/LICENSE) with [per-file exceptions](https://docs.zephyrproject.org/latest/LICENSING.html) |
+| Zephyr HTTP parser | HTTP messages and URLs | [MIT](https://github.com/zephyrproject-rtos/zephyr/blob/41d10b59730406bbab4ca9f1fbbe9e96aafb4966/subsys/net/lib/http/http_parser.c) |
+| NetBSD getopt and fnmatch | Option parsing and filename matching | [BSD-3-Clause](https://github.com/zephyrproject-rtos/zephyr/blob/41d10b59730406bbab4ca9f1fbbe9e96aafb4966/lib/utils/getopt/getopt.c) |
+| xoshiro128 | Non-cryptographic random numbers | [CC0-1.0](https://github.com/zephyrproject-rtos/zephyr/blob/41d10b59730406bbab4ca9f1fbbe9e96aafb4966/subsys/random/random_xoshiro128.c) |
+| NXP MCUXpresso SDK and Zephyr NXP HAL | Board support, SDIO, USB and Wi-Fi drivers | [BSD-3-Clause](https://github.com/zephyrproject-rtos/hal_nxp/blob/a8b437ef366ff9a6f9bee3377dc189c4d2623f5b/LICENSE.BSD-3) and Apache-2.0 where marked |
+| [NXP NW61x firmware](https://github.com/NXP/wifi_nb_fw/tree/nxp-v4.4.3/nw61x) | Wi-Fi and Bluetooth radio images | [NXP Software License Agreement, LA_OPT v56](https://github.com/zephyrproject-rtos/hal_nxp/blob/a8b437ef366ff9a6f9bee3377dc189c4d2623f5b/zephyr/blobs/license/LA_OPT_NXP_Software_License.txt) |
+| [Mbed TLS](https://github.com/zephyrproject-rtos/mbedtls/blob/c43f34b93797e81fd0257c30004dcd0ae332ae51/LICENSE) and [TF-PSA-Crypto](https://github.com/zephyrproject-rtos/tf-psa-crypto/blob/765af96a20a2b408474dcd950372ba9af4d26b62/LICENSE) | TLS, X.509 certificates and cryptographic operations | Apache-2.0 OR GPL-2.0-or-later for each |
+| Rust core | Embedded Rust runtime support | [MIT OR Apache-2.0](https://github.com/rust-lang/rust#license) |
+| Picolibc 1.8.10 | C runtime | [Multiple licenses by source file](https://github.com/picolibc/picolibc/blob/main/COPYING.picolibc) |
+| GCC runtime libraries | libgcc and libstdc++ | [GPL-3.0-or-later with the GCC Runtime Library Exception 3.1](https://gcc.gnu.org/onlinedocs/libstdc++/manual/license.html) |
+
+### Reading, graphics and typography
+
+| Component | Role | License or notice |
+| --- | --- | --- |
+| MuPDF 1.26.3 | PDF and EPUB layout and rendering | [AGPL-3.0-or-later](https://github.com/ArtifexSoftware/mupdf/blob/ccf690fdf943bfbf9d568d097fc540306bf5b8fe/COPYING) |
+| DjVuLibre | DjVu decoding | [GPL-2.0-or-later](https://github.com/DjVuLibre/djvulibre/blob/5fb9bfc934cb153ff9babe34073d0683dcab5d9a/COPYING) |
+| Gumbo | HTML parsing | [Apache-2.0](https://github.com/ArtifexSoftware/thirdparty-gumbo-parser/blob/61bd4e736c3b342e592f65be0d65ec6a0acd8dcb/COPYING) |
+| FreeType | Font rasterization | [FreeType License OR GPL-2.0-or-later](https://github.com/ArtifexSoftware/thirdparty-freetype2/blob/42608f77f20749dd6ddc9e0536788eaad70ea4b5/LICENSE.TXT) |
+| HarfBuzz | Text shaping | [Old MIT](https://github.com/ArtifexSoftware/thirdparty-harfbuzz/blob/07c4f02f8c39f4227887249afbd193859da34a68/COPYING) |
+| UCDN and the ASMUS Unicode Bidi Reference Implementation | Unicode properties and bidirectional text | [ISC](https://github.com/ArtifexSoftware/mupdf/blob/ccf690fdf943bfbf9d568d097fc540306bf5b8fe/source/fitz/ucdn.c) and [Unicode terms of use](https://github.com/ArtifexSoftware/mupdf/blob/ccf690fdf943bfbf9d568d097fc540306bf5b8fe/source/fitz/bidi-imp.h) |
+| Adobe CMaps | PDF character mappings | [BSD-3-Clause](https://github.com/ArtifexSoftware/mupdf/blob/ccf690fdf943bfbf9d568d097fc540306bf5b8fe/resources/cmaps/Adobe-GB1-UCS2) |
+| URW Base 35 | The 14 standard PDF fonts | [AGPL-3.0 with a document embedding exception](https://github.com/ArtifexSoftware/urw-base35-fonts/blob/master/LICENSE) |
+| Montserrat Medium and Bold | Interface glyphs | [SIL Open Font License 1.1](assets/fonts/OFL.txt) |
+| IJG libjpeg 9f | JPEG images | [IJG](https://github.com/ArtifexSoftware/thirdparty-libjpeg/blob/7fe42a89507fac623fadf0c68fd1b10ebef66a23/README) |
+| OpenJPEG | JPEG 2000 images | [BSD-2-Clause](https://github.com/ArtifexSoftware/thirdparty-openjpeg/blob/1ce59616cf705fc31b7d1d8a32f78aac6ebbdb0b/LICENSE) |
+| jbig2dec | JBIG2 images | [AGPL-3.0-or-later](https://github.com/ArtifexSoftware/jbig2dec/blob/1d1347e38a55e657dcc4c8f1c77bb3a26bfc9ff3/LICENSE) |
+| zlib | Deflate compression and decompression | [zlib](https://github.com/ArtifexSoftware/thirdparty-zlib/blob/51b7f2abdade71cd9bb0e7a373ef2610ec6f9daf/LICENSE) |
+
+This software is based in part on the work of the Independent JPEG Group.
+Portions of this software are copyright © 1996–2024 [The FreeType Project](https://freetype.org/). All rights reserved.
+
+### License
 
 Copyright (c) 2026 q-a-z. Original ZMarkable work is available under the [MIT + No Capture License 1.1](LICENSE) (`LicenseRef-MITNC-1.1`), a source-available license. [Upstream license text](https://github.com/the-shop/mitnc/blob/main/LICENSE).
 
-Files carrying their own license notices retain those terms. See the [font license](assets/fonts/OFL.txt) and [external dependencies](#build-requirements) for third-party components, including MuPDF and DjVuLibre.
+Third-party components and files with explicit license notices, including those marked Apache-2.0, retain their own terms.

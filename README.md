@@ -11,6 +11,14 @@ An experimental operating system for the **reMarkable Paper Pro**. Write on a ca
 > [!WARNING]
 > Back up your documents before enabling Developer mode. Enabling it erases local files. ZMarkable installs in slot B and changes the power button handler in stock A. A stock update can overwrite B. The installer backs up boot images only. It does not back up your documents.
 
+## ZMarkable in motion
+
+| Write with the pen | Pinch to zoom | Swipe through a PDF |
+|:---:|:---:|:---:|
+| [![Writing Hello and sketching a sailboat in colour](docs/screenshots/pen.gif)](docs/screenshots/pen.gif) | [![Two fingers zoom the same drawing from 100% to 400%, out to 50% and back](docs/screenshots/zoom.gif)](docs/screenshots/zoom.gif) | [![Swiping forward and back through three illustrated pages of a coastal field guide](docs/screenshots/pages.gif)](docs/screenshots/pages.gif) |
+
+These demos use the ZMarkable pen engine, canvas and PDF renderer on a Mac with synthetic input and an original sample document. The pen pointer and touch circles illustrate gestures. Playback timing and colours are approximate.
+
 ## A look around
 
 | [Home](docs/screenshots/home.png) | [Library](docs/screenshots/library.png) | [Planner](docs/screenshots/planner.png) |

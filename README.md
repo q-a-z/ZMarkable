@@ -1,5 +1,9 @@
 # ZMarkable
 
+<p align="center">
+  <img src="docs/screenshots/fold.gif" width="270" height="360" alt="ZMarkable Fold startup animation. Vertical lines grow from their midpoints into a double wave beneath the Z logo.">
+</p>
+
 An experimental operating system for the **reMarkable Paper Pro**. Write on a canvas that expands in every direction, annotate a PDF without changing the original, or send a book from a browser over USB or Wi-Fi.
 
 [Download the Apple Silicon installer](https://github.com/q-a-z/ZMarkable/releases/tag/v0.7.0) · [Installation and recovery](installer/README.txt) · [Build requirements](#build-requirements)

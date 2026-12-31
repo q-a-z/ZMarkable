@@ -1,0 +1,40 @@
+/*
+ * SMP variant of the reMarkable Paper Pro (Ferrari): two Cortex-A53 cores,
+ * brought up through PSCI.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/dts-v1/;
+
+#include <nxp/nxp_mimx8mm_a53.dtsi>
+#include <nxp/imx/pinctrl/mimx8mm6dvtlz-pinctrl.dtsi>
+
+/ {
+	model = "reMarkable Paper Pro (Ferrari)";
+	compatible = "remarkable,ferrari";
+
+	chosen {
+		/* sram node actually locates at DDR DRAM */
+		zephyr,sram = &dram;
+	};
+
+	cpus {
+		cpu@2 {
+			status = "disabled";
+		};
+
+		cpu@3 {
+			status = "disabled";
+		};
+	};
+
+	psci {
+		compatible = "arm,psci-0.2";
+		method = "smc";
+	};
+
+	dram: memory@40600000 {
+		reg = <0x40600000 DT_SIZE_M(16)>;
+	};
+};

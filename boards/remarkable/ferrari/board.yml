@@ -1,0 +1,9 @@
+board:
+  name: ferrari
+  full_name: reMarkable Paper Pro (Ferrari)
+  vendor: remarkable
+  socs:
+  - name: mimx8mm6
+    variants:
+    - name: smp
+      cpucluster: a53

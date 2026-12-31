@@ -1,0 +1,16 @@
+/*
+ * The USB Ethernet of the image, built with PROBE=net: the CDC ECM class
+ * of Zephyr as a second function of the USB device the console is the
+ * first of.  The addresses are from the range RFC 7042 sets aside for
+ * use in code: the one the host takes for its end of the cable is a
+ * string the host reads from the device, ours is what its frames are
+ * sent to.
+ */
+
+&zephyr_udc0 {
+	cdc_ecm_eth0: cdc_ecm_eth0 {
+		compatible = "zephyr,cdc-ecm-ethernet";
+		local-mac-address = [02 00 5e 00 53 8f];
+		remote-mac-address = "02005E005301";
+	};
+};

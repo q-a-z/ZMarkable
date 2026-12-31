@@ -1,0 +1,3 @@
+&cdc_acm_uart0 {
+	tx-fifo-size = <2048>;
+};

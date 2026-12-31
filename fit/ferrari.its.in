@@ -1,0 +1,123 @@
+/*
+ * FIT image for the stock U-Boot of the reMarkable Paper Pro (Ferrari).
+ *
+ * The layout mirrors the stock /boot/fitImage: one kernel and one device tree
+ * per PCB revision.  U-Boot selects conf-freescale_ferrari-rev-<rev>.dtb.
+ * tools/build.sh fills in @KERNEL@, @STOCK_BOOT@, @LOAD@ and @DESCRIPTION@.
+ */
+
+/dts-v1/;
+
+/ {
+	description = "@DESCRIPTION@";
+	#address-cells = <1>;
+
+	images {
+		kernel-1 {
+			description = "@DESCRIPTION@";
+			type = "kernel";
+			arch = "arm64";
+			os = "linux";
+			compression = "none";
+			load = <@LOAD@>;
+			entry = <@LOAD@>;
+			data = /incbin/("@KERNEL@");
+
+			hash-1 {
+				algo = "sha256";
+			};
+		};
+
+		fdt-freescale_ferrari-rev-c.dtb {
+			description = "Flattened Device Tree blob";
+			type = "flat_dt";
+			arch = "arm64";
+			compression = "none";
+			data = /incbin/("@STOCK_BOOT@/ferrari-rev-c.dtb");
+
+			hash-1 {
+				algo = "sha256";
+			};
+		};
+
+		fdt-freescale_ferrari-rev-d.dtb {
+			description = "Flattened Device Tree blob";
+			type = "flat_dt";
+			arch = "arm64";
+			compression = "none";
+			data = /incbin/("@STOCK_BOOT@/ferrari-rev-d.dtb");
+
+			hash-1 {
+				algo = "sha256";
+			};
+		};
+
+		fdt-freescale_ferrari-rev-e.dtb {
+			description = "Flattened Device Tree blob";
+			type = "flat_dt";
+			arch = "arm64";
+			compression = "none";
+			data = /incbin/("@STOCK_BOOT@/ferrari-rev-e.dtb");
+
+			hash-1 {
+				algo = "sha256";
+			};
+		};
+
+		fdt-freescale_ferrari-rev-f.dtb {
+			description = "Flattened Device Tree blob";
+			type = "flat_dt";
+			arch = "arm64";
+			compression = "none";
+			data = /incbin/("@STOCK_BOOT@/ferrari-rev-f.dtb");
+
+			hash-1 {
+				algo = "sha256";
+			};
+		};
+	};
+
+	configurations {
+		default = "conf-freescale_ferrari-rev-f.dtb";
+
+		conf-freescale_ferrari-rev-c.dtb {
+			description = "@DESCRIPTION@, FDT blob";
+			kernel = "kernel-1";
+			fdt = "fdt-freescale_ferrari-rev-c.dtb";
+
+			hash-1 {
+				algo = "sha256";
+			};
+		};
+
+		conf-freescale_ferrari-rev-d.dtb {
+			description = "@DESCRIPTION@, FDT blob";
+			kernel = "kernel-1";
+			fdt = "fdt-freescale_ferrari-rev-d.dtb";
+
+			hash-1 {
+				algo = "sha256";
+			};
+		};
+
+		conf-freescale_ferrari-rev-e.dtb {
+			description = "@DESCRIPTION@, FDT blob";
+			kernel = "kernel-1";
+			fdt = "fdt-freescale_ferrari-rev-e.dtb";
+
+			hash-1 {
+				algo = "sha256";
+			};
+		};
+
+		conf-freescale_ferrari-rev-f.dtb {
+			description = "@DESCRIPTION@, FDT blob";
+			kernel = "kernel-1";
+			fdt = "fdt-freescale_ferrari-rev-f.dtb";
+
+			hash-1 {
+				algo = "sha256";
+			};
+		};
+	};
+};

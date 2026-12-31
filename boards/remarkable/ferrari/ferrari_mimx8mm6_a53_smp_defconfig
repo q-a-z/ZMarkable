@@ -1,0 +1,19 @@
+# SPDX-License-Identifier: Apache-2.0
+
+# ARM64: Linux-style image header, non-secure EL1/EL2, 36-bit VA/PA
+CONFIG_AARCH64_IMAGE_HEADER=y
+CONFIG_ARMV8_A_NS=y
+CONFIG_ARM64_VA_BITS_36=y
+CONFIG_ARM64_PA_BITS_36=y
+
+# Cache options.  The line sizes come from the devicetree.
+CONFIG_CACHE_MANAGEMENT=y
+
+CONFIG_XIP=n
+
+# SMP
+CONFIG_SMP=y
+CONFIG_MP_MAX_NUM_CPUS=2
+CONFIG_PM_CPU_OPS=y
+
+CONFIG_CLOCK_CONTROL=y

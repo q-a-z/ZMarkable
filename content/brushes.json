@@ -1,0 +1,82 @@
+{
+  "styles": {
+    "heading": "title",
+    "main": "solid",
+    "quiet": "outline",
+    "rule": "blue",
+    "section": "body",
+    "accent": "blue",
+    "key": "outline"
+  },
+  "screens": {
+    "home": {"gestures": {"up": "screen:shortcuts"}},
+    "shortcuts": {
+      "gestures": {"down": "native"},
+      "items": [
+        ["heading", 100, 230, 1420, 130, "My workspace", ""],
+        ["rule", 100, 405, 1420, 6, "", ""],
+        ["main", 100, 510, 680, 130, "New note", "new"],
+        ["quiet", 840, 510, 680, 130, "Drafts", "drafts"],
+        ["quiet", 100, 720, 680, 130, "Library", "library"],
+        ["quiet", 840, 720, 680, 130, "Planner", "planner"],
+        ["quiet", 100, 930, 680, 130, "Apps", "apps"],
+        ["quiet", 840, 930, 680, 130, "Settings", "settings"],
+        ["quiet", 100, 1820, 1420, 130, "Back to Home", "native"]
+      ]
+    }
+  },
+  "views": {
+    "reader": {
+      "blocks": [
+        {"from": "back", "style": "label", "text": "Back"},
+        {"from": "bookmarks", "style": "key", "text": "Bookmarks"},
+        {"to": [620, 2149, 380, 3], "style": "accent"},
+        {"path": [[94, 39], [78, 55], [94, 71]], "width": 4}
+      ]
+    },
+    "bookmarks": {"blocks": [{"to": [747, 216, 744, 118], "style": "frame"}]},
+    "export": {"blocks": [{"to": [585, 252, 230, 4], "style": "accent"}]},
+    "note": {
+      "blocks": [
+        {"from": "templates", "style": "key", "text": "Paper"},
+        {"from": "library", "style": "label", "text": "Save to Library"},
+        {"to": [713, 146, 194, 4], "style": "accent"}
+      ]
+    },
+    "local": {"blocks": [{"from": "templates", "style": "key", "text": "Paper"}]},
+    "annotate": {
+      "blocks": [
+        {"from": "save", "style": "main", "text": "Save"},
+        {"from": "back", "style": "label", "text": "< Read"}
+      ]
+    },
+    "toolbar": {
+      "position": [382, 1904],
+      "blocks": [{"from": "tools", "style": "label", "text": "Brushes"}, {"to": [69, 94, 105, 4], "style": "accent"}]
+    },
+    "tools": {
+      "blocks": [{"from": "done", "style": "label", "text": "Done"}, {"to": [885, 1808, 74, 4], "style": "accent"}]
+    },
+    "templates": {"gallery": [180, 210, 1260, 1452]},
+    "settings": {
+      "blocks": [
+        {"from": "writing", "to": "appearance"},
+        {"from": "appearance", "to": "writing"},
+        {"to": [90, 481, 244, 6], "style": "accent"}
+      ]
+    },
+    "writing": {"blocks": [{"to": [90, 488, 194, 5], "style": "accent"}]},
+    "confirm": {
+      "blocks": [
+        {"from": "title", "style": "section", "text": "Save page annotations?"},
+        {"from": "cancel", "style": "key", "text": "Cancel"},
+        {"from": "discard", "style": "key", "text": "Discard"},
+        {"from": "save", "style": "main", "text": "Save"},
+        {"to": [245, 1058, 1130, 3], "style": "accent"}
+      ]
+    },
+    "quick": {"blocks": [{"to": [882, 244, 622, 3], "style": "accent"}]},
+    "delete": {"blocks": [{"to": [615, 710, 372, 5], "style": "red"}]},
+    "rename": {"blocks": [{"to": [115, 508, 184, 5], "style": "accent"}]}
+  }
+}

@@ -1,0 +1,4 @@
+[
+  {"id":"studio", "name":"Studio", "file":"ui.json"},
+  {"id":"brushes", "name":"Brushes", "file":"brushes.json"}
+]

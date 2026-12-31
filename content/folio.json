@@ -1,0 +1,25 @@
+{
+  "styles": {"accent":"olive", "action":"outline"},
+  "screens": {},
+  "views": {
+    "settings":{"blocks":[
+      {"from":"reading","to":"appearance"},
+      {"from":"appearance","to":"reading"},
+      {"to":[90,480,206,6],"style":"accent"}
+    ]},
+    "reader":{"blocks":[
+      {"from":"bookmarks","style":"action","text":"Bookmarks"},
+      {"to":[645,2148,330,4],"style":"accent"}
+    ]},
+    "note":{"blocks":[
+      {"from":"templates","style":"action","text":"Templates"},
+      {"from":"library","style":"label","text":"Save to Library"},
+      {"to":[717,144,186,4],"style":"accent"}
+    ]},
+    "toolbar":{"blocks":[
+      {"from":"tools","style":"label","text":"Brushes"},
+      {"to":[70,95,108,4],"style":"accent"}
+    ]},
+    "templates":{"gallery":[240,210,1140,1302]}
+  }
+}

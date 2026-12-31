@@ -1,0 +1,7 @@
+# The library is linked into the Zephyr image of this board, which is built
+# for the same CPU.
+[build]
+target = "aarch64-unknown-none"
+
+[target.aarch64-unknown-none]
+rustflags = ["-Ctarget-cpu=cortex-a53"]

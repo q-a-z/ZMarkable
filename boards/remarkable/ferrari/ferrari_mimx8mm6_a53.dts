@@ -1,0 +1,106 @@
+/*
+ * reMarkable Paper Pro (codename Ferrari), NXP i.MX8M Mini, Cortex-A53.
+ *
+ * The image is not flashed: the stock U-Boot loads /boot/fitImage and starts
+ * the image with bootm, at EL2 with the MMU off and the device tree in x0.
+ *
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+/dts-v1/;
+
+#include <zephyr/dt-bindings/gpio/gpio.h>
+#include <nxp/nxp_mimx8mm_a53.dtsi>
+#include <nxp/imx/pinctrl/mimx8mm6dvtlz-pinctrl.dtsi>
+
+/ {
+	model = "reMarkable Paper Pro (Ferrari)";
+	compatible = "remarkable,ferrari";
+
+	chosen {
+		/* sram node actually locates at DDR DRAM */
+		zephyr,sram = &dram;
+		/* The console of the image: the USB serial port of the host. */
+		zephyr,console = &cdc_acm_uart0;
+	};
+
+	cpus {
+		cpu@1 {
+			status = "disabled";
+		};
+
+		cpu@2 {
+			status = "disabled";
+		};
+
+		cpu@3 {
+			status = "disabled";
+		};
+	};
+
+	psci {
+		compatible = "arm,psci-0.2";
+		method = "smc";
+	};
+
+	/*
+	 * Same load address as the stock kernel (CONFIG_SYS_LOAD_ADDR in
+	 * U-Boot).  tools/build.sh puts the same value into the FIT.
+	 */
+	dram: memory@40600000 {
+		reg = <0x40600000 DT_SIZE_M(32)>;
+	};
+};
+
+/* The status LED of the tablet sits behind the LED_EN GPIO on an AW99703
+ * on the first I2C bus, see app/src/ferrari_led.c. */
+&gpio1 { status = "okay"; };
+&gpio4 { status = "okay"; };
+
+&gpio3 {
+	status = "okay";
+};
+
+&gpio5 {
+	status = "okay";
+};
+
+/* The first I2C bus, bit-banged over its own pads: the driver of the
+ * hardware controller waits for its interrupt, which the image has no way
+ * of receiving yet, while the bus only ever carries a few bytes. */
+/ {
+	i2c1_gpio: i2c1-gpio {
+		compatible = "gpio-i2c";
+		#address-cells = <1>;
+		#size-cells = <0>;
+		scl-gpios = <&gpio5 14 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN | GPIO_PULL_UP)>;
+		sda-gpios = <&gpio5 15 (GPIO_ACTIVE_HIGH | GPIO_OPEN_DRAIN | GPIO_PULL_UP)>;
+		clock-frequency = <100000>;
+	};
+};
+
+/*
+ * The USB of the tablet: the first OTG controller behind the USB-C jack,
+ * the same one the stock firmware talks to the host with.  The controller
+ * is the old Freescale IP that the Zephyr MCUX driver also serves on the
+ * i.MX RT and i.MX 93.  Its clocks are brought up by ferrari_usb.c, which
+ * the SoC clock driver knows nothing about.
+ */
+/ {
+	usbd1: usbd@32e40000 {
+		compatible = "nxp,ehci";
+		reg = <0x32e40000 0x200>;
+		interrupts = <GIC_SPI 40 IRQ_TYPE_LEVEL IRQ_DEFAULT_PRIORITY>;
+		interrupt-names = "usb_otg";
+		interrupt-parent = <&gic>;
+		num-bidir-endpoints = <8>;
+		status = "okay";
+	};
+};
+
+zephyr_udc0: &usbd1 {
+	cdc_acm_uart0: cdc_acm_uart0 {
+		compatible = "zephyr,cdc-acm-uart";
+	};
+};
+

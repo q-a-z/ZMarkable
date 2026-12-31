@@ -1,0 +1,26 @@
+<!doctype html><meta charset="utf-8"><title>Quick settings · solid masks</title>
+<!-- Open locally and save quick-solid.bin in rust/src/ui. No build-time browser dependency. -->
+<a download="quick-solid.bin">Save quick-solid.bin</a><br>
+<canvas width="360" height="60"></canvas>
+<script>
+// Same order as TILES in touch.rs. 24-unit paths, one bit per pixel, MSB first.
+const solid=[
+'M1 8Q12-1 23 8L20 11Q12 4 4 11Z M5.5 13Q12 7 18.5 13L15.5 16Q12 13 8.5 16Z M9.5 18Q12 15.5 14.5 18L12 21Z',
+'M10 9V4Q12-1 14 4V9L22 14V17L14 14V18L17 20V22L12 21L7 22V20L10 18V14L2 17V14Z',
+'M9 10V8a3 3 0 0 1 6 0v2h2v8H7v-8Z M11 10h2V8a1 1 0 0 0-2 0Z M11 13v3h2v-3Z M12 0.8A11 11 0 1 0 22 17h-2.8A8.6 8.6 0 1 1 18 6L15.8 8H23V1l-3.1 3A11 11 0 0 0 12 .8Z',
+'M1 11A11 11 0 0 1 19 4L22 1V10H13L16 7A7 7 0 0 0 5 11Z M23 13A11 11 0 0 1 5 20L2 23V14H11L8 17A7 7 0 0 0 19 13Z',
+'M1 5Q1 3 3 3H21Q23 3 23 5V17Q23 19 21 19H3Q1 19 1 17Z M3.5 6V16.5H20.5V6Z M8 20H16V22H8Z M11 8H13V10H15V12H13V14H11V12H9V10H11Z',
+'M2 6H7L9 3H15L17 6H22V20H2Z M17 12.5A5 5 0 1 0 7 12.5A5 5 0 1 0 17 12.5 M15 12.5A3 3 0 1 1 9 12.5A3 3 0 1 1 15 12.5'];
+
+const c=document.querySelector("canvas").getContext("2d");
+c.scale(2.5,2.5);
+const masks=new Uint8Array(solid.length*60*8);
+solid.forEach((path,i)=>{
+ c.fill(new Path2D(path),"evenodd");
+ const pixels=c.getImageData(i*60,0,60,60).data;
+ for(let y=0;y<60;y++)for(let x=0;x<60;x++)
+  if(pixels[(y*60+x)*4+3]>=128)masks[(i*60+y)*8+(x>>3)]|=128>>(x%8);
+ c.translate(24,0);
+});
+document.querySelector("a").href="data:application/octet-stream;base64,"+btoa(String.fromCharCode(...masks));
+</script>

@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZMarkable Web · Pair tablet</title>
+<style>
+:root{color-scheme:light;--ink:#191a19;--muted:#60615e;--line:#dbdcd7;--wash:#efefeb;--paper:#f9f9f6;--alert:#a62e1e;accent-color:var(--ink)}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+header,.brand,nav,.bar,.row,button,.heading,.find,.sort,#controls{display:flex;align-items:center;gap:10px}
+header{height:76px;padding:0 clamp(16px,4vw,70px);border-bottom:1px solid var(--line);background:white}
+.brand{font-size:21px;font-weight:650;letter-spacing:-.7px;gap:6px}
+.brand>svg{width:44px;height:44px;margin-right:5px}.brand span{color:var(--muted);font-weight:400}
+#space{margin-left:auto;font-size:14px;font-variant-numeric:tabular-nums}
+svg.icon{flex:none;width:21px;height:21px;fill:currentColor;fill-rule:evenodd}
+main,#note{width:min(1360px,92%);margin:auto}
+main{display:grid;grid-template-columns:212px minmax(0,1fr);gap:clamp(26px,4vw,68px);padding:36px 0}
+aside{display:flex;flex-direction:column;gap:5px;align-self:start;position:sticky;top:24px;padding-right:24px;border-right:1px solid var(--line)}
+aside button{gap:15px;justify-content:start;padding:0 15px;min-height:48px}
+aside [aria-current=true],.primary{color:white;background:var(--ink)}
+aside hr{border:0;border-top:1px solid var(--line);width:100%;margin:16px 0}
+h1,h2,p{margin:0}h1{font-size:36px;line-height:1.16;letter-spacing:-1.35px;font-weight:640}
+.heading{justify-content:space-between;margin-bottom:26px;flex-wrap:wrap}
+.heading>div{display:flex;align-items:baseline;gap:15px}
+button,input,select{font:inherit;color:inherit;min-height:44px;max-width:100%;border:1px solid var(--line);background:white;border-radius:10px;padding:9px 14px}
+button,select{cursor:pointer}button{justify-content:center;font-weight:550;line-height:1.3;gap:9px;border:0;background:transparent}
+button:hover:not(:disabled),select:hover,.row:hover{background:var(--wash)}
+button.primary:hover:not(:disabled),aside [aria-current=true]:hover{background:#373836}
+:focus-visible{outline:3px solid #42649a;outline-offset:3px}
+button:disabled{opacity:.42;cursor:default}
+small,p,#info,#feedback,nav,.sort{color:var(--muted)}
+#pair{width:min(440px,92vw);margin:clamp(38px,11vh,120px) auto;padding:clamp(22px,4vw,38px);background:white;border:1px solid var(--line);border-radius:20px}
+#pair p{margin:12px 0 24px}#pair label{font-weight:600}#pair button,#pin,#fields input,#fields select{width:100%}
+#pin{font:600 32px/1.6 ui-monospace,monospace;text-align:center;letter-spacing:.15em;margin:10px 0 18px;font-variant-numeric:tabular-nums}
+#pair small{display:block;margin-top:22px;border-top:1px solid var(--line);padding-top:17px}
+#pair .primary{min-height:50px}
+.bar{flex-wrap:wrap}.find{flex:1;min-width:160px;position:relative}.find svg{position:absolute;left:15px;color:var(--muted)}
+#search{width:100%;padding-left:47px}#folder,#refresh,#viewer button:not(.primary),#cancel{border:1px solid var(--line)}
+.sort{gap:4px;font-size:14px}.sort select{color:var(--ink);font-weight:550}
+#note{color:var(--alert);overflow-wrap:anywhere}#note:not(:empty){border-left:4px solid currentColor;padding:9px 14px;margin-top:16px;background:white}#note.good{color:var(--ink)}
+nav{gap:5px;flex-wrap:wrap;margin-top:14px;font-size:14px}nav button{padding:6px 9px;overflow-wrap:anywhere}nav button:last-child{color:var(--ink)}
+#rows{margin-top:20px;border-top:2px solid currentColor}
+.row{border-bottom:1px solid var(--line);min-height:67px;padding:5px 6px;gap:18px}
+.tag{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.02em;width:98px;color:var(--muted);font-weight:550;flex:none}
+.tag svg.icon{width:26px;height:26px;color:var(--ink)}
+.title{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere;justify-content:start;padding:9px 4px;font-size:16px}
+.row small{font-size:14px;font-variant-numeric:tabular-nums;text-align:right}
+.more{width:44px;flex:none;padding:0}.more:hover:not(:disabled){background:#ddded9}
+#empty{text-align:center;padding:56px 10px;color:var(--muted)}
+#help{font-size:13px;margin:17px 0}#progress{width:100%}body.drop #rows{outline:2px dashed;outline-offset:4px}
+dialog{background:white;color:inherit;padding:24px;width:min(416px,94vw);max-width:96vw;max-height:95dvh;border:1px solid #acada9;border-radius:18px;overflow-wrap:anywhere}
+dialog::backdrop{background:#191a194a}
+h2{font-size:21px;line-height:1.24;letter-spacing:-.5px}
+#fields{margin-top:14px}#fields p{font-size:14px;margin-bottom:12px}
+#fields button{width:100%;justify-content:start;padding:12px 10px;gap:16px}
+#fields .danger{color:var(--alert)}#confirm.danger{color:white;background:var(--alert)}
+#fields .danger{border-radius:0;border-top:1px solid var(--line);margin-top:8px}
+#actions{display:flex;gap:10px;justify-content:end;margin-top:17px}
+#viewer{width:min(1170px,96vw);padding:18px;max-height:97dvh}
+#viewer[open]{display:flex;flex-direction:column}
+#viewer h2{flex:1;min-width:130px;max-height:15vh;overflow:auto}
+#viewer .bar{justify-content:center;flex:none}
+#stage{background:var(--wash);overflow:auto;border-radius:10px;margin:14px 0;min-height:48px}
+#viewer canvas{display:block;margin:10px auto;background:white;width:auto;height:auto;max-height:calc(95dvh - 222px);max-width:100%;touch-action:none}
+#viewer canvas.zoom{max-height:none;max-width:none}
+#controls{margin-right:auto}#controls input{width:21px;height:21px;min-height:0;margin:0}
+#feedback{font-size:13px;margin-top:10px}#counter{font-variant-numeric:tabular-nums}
+@media(max-width:980px){
+ main{grid-template-columns:minmax(0,1fr);gap:28px;padding-top:18px}
+ aside{position:static;flex-direction:row;flex-wrap:wrap;border:0;padding:0}
+ aside button{gap:8px;padding:0 11px;min-height:44px;font-size:14px}aside hr{display:none}
+}
+@media(max-width:750px){
+ aside{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;border-bottom:1px solid var(--line);padding-bottom:14px}
+ aside button{justify-content:center;padding:5px;gap:6px;font-size:13px}
+ .heading{gap:16px;margin-bottom:16px}.heading>div{gap:10px}
+ h1{font-size:30px}.heading .bar{width:100%;flex-wrap:nowrap}.heading button{flex:1}
+ .row{gap:8px;padding:6px 0}.title{font-size:15px}.tag{flex-direction:column;gap:3px;width:48px;font-size:10px}
+ .row small{font-size:12px;max-width:75px}
+ .bar{gap:7px}.bar button,.bar select{font-size:14px;padding:9px}
+ .sort span,#refresh span{display:none}.find{min-width:0}
+ #viewer{padding:12px}#viewer h2{flex-basis:100%}#viewer canvas{max-height:calc(92dvh - 290px)}
+ #space{font-size:12px}header{height:62px}.brand{font-size:18px}.brand>svg{width:34px}
+}
+@media(max-width:460px){
+ aside button{flex-direction:column;gap:4px;font-size:12px;min-height:56px}
+ #refresh{width:44px}.bar button,.bar select{font-size:13px}.bar button{gap:5px}
+ #viewer .bar button{padding:8px 6px}#viewer .bar svg{width:16px;height:16px}#viewer h2{font-size:18px}
+ #controls{font-size:13px}.brand{gap:3px}#space{font-size:11px}
+}
+</style>
+<header><div class="brand"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="currentColor" d="M8 31C16 14 49 8 75 10C96 11 96 21 83 30C64 44 42 60 27 74C53 65 81 62 96 82C72 74 42 82 20 90C5 95 0 84 12 71C27 55 55 37 75 23C55 20 25 24 8 31Z M23 55L38 50 66 46 77 47 69 51 42 56 28 57Z"/></svg>ZMarkable <span>Web</span></div><small id="space"></small></header>
+<div id="note" role="status"></div>
+<form id="pair"><h1>Pair tablet</h1><p>Swipe down from the top right of your tablet. Turn on Web and enter the code shown there.</p>
+<label>Web code · 5 digits<input required id="pin" type="text" inputmode="numeric" pattern="[0-9]{2} [0-9]{3}" maxlength="6" placeholder="•• •••" autocomplete="off" spellcheck="false"></label>
+<button class="primary" data-icon="Library">Open library</button>
+<small>Before entering the code, match the first 16 characters of the certificate’s SHA-256 fingerprint with your tablet.</small></form>
+<main hidden id="library">
+<aside aria-label="Workspace"><button id="all">Library</button><button id="saved">Local notes</button><button id="drafts">Drafts</button><button id="trash">Trash</button><hr><button id="mirror">Mirror</button><button id="ssh">SSH key</button><input id="pub" type="file" accept=".pub" hidden><button id="logout">Disconnect</button></aside>
+<section><div class="heading"><div><h1 id="page">Library</h1><span id="info"></span></div>
+<div class="bar"><button id="folder" data-icon="Folder">New folder</button><button class="primary" id="add" data-icon="Upload">Upload books</button></div></div>
+<div class="bar"><label class="find" data-icon="Search"><input id="search" type="search" placeholder="Search library" aria-label="Search library"></label>
+<label class="sort"><span>Sort by</span><select id="order" aria-label="Sort by"><option>Name</option><option>Size</option><option>Type</option></select></label>
+<button id="refresh" data-icon="Sync" aria-label="Refresh" title="Refresh"><span>Refresh</span></button></div>
+<input type="file" id="picker" hidden multiple accept=".pdf,.epub,.fb2,.zip,.txt,.mobi,.html,.htm,.cbz,.djvu,.djv">
+<nav id="trail" aria-label="Folder path"></nav>
+<progress id="progress" hidden></progress><div id="rows"></div>
+
+<p id="help">Drop books here · PDF, EPUB, FB2, FB2.ZIP, TXT, MOBI, HTML, CBZ and DjVu. Changes are local to this tablet. Trash keeps the original bytes.</p>
+</section></main>
+<dialog id="viewer" aria-labelledby="docname"><div class="bar"><h2 id="docname"></h2><button id="pdf">Export PDF</button><button id="source">Download ZIP</button><button id="closeView">Close</button></div>
+<div id="stage"><canvas id="sheet" width="810" height="1080"></canvas></div>
+<div class="bar"><label id="controls"><input type="checkbox" id="control">Control tablet</label><button id="prev">Previous</button><span id="counter"></span><button id="next">Next</button><button id="zoom">Actual size</button></div><div id="feedback" role="status"></div></dialog>
+<dialog id="dialog" aria-labelledby="heading"><h2 id="heading"></h2><form id="edit"><div id="fields"></div><div id="actions"><button type="button" id="cancel">Cancel</button><button id="confirm" class="primary">Save</button></div></form></dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),root=4294967295,types=['File','Folder','Note','PDF','EPUB','FB2','FB2.ZIP','TXT','MOBI','HTML','CBZ','DjVu'];
+let local=0,localFiles=[];let token='',files=[],rev=0,parent=root,trash=false,working=false;
+const txt=(id,v)=>$(id).textContent=v,bytes=n=>n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(1)+' MB';
+function el(tag,str,cls){let a=document.createElement(tag);a.textContent=str;a.className=cls||'';return a}
+function button(str,fn,cls){let b=el('button',str,cls);if((!cls||cls==='danger')&&Object.hasOwn(icons,str))icon(b,str);b.type='button';b.onclick=fn;return b}
+function reset(){closeViewer();local=0;localFiles=[];token='';files=[];rev=0;parent=root;trash=false;$('rows').replaceChildren();$('trail').replaceChildren();$('dialog').close();$('library').hidden=true;$('pair').hidden=false;txt('space','');$('search').value='';document.title='ZMarkable Web · Pair tablet'}
+async function run(fn){
+ if(working)return;
+ $('note').className='';working=true;$('library').inert=true;txt('note','');
+ try{await fn()}catch(e){txt('note',e.message||'Connection lost. Refresh before retrying.')}
+ finally{working=false;$('library').inert=false;$('progress').hidden=true}
+}
+async function api(path,method='GET',headers={},body){
+ const res=await fetch('/api/'+path,{method,headers:{'X-Session':token,'X-Revision':String(rev),...headers},body,cache:'no-store',redirect:'error'});
+ if(!res.ok){if(res.status===401){reset();throw Error('Pair again. Turn Web off and on for a new code.')}throw Error(await res.text())}
+ return res;
+}
+async function refresh(){
+ if(local){localFiles=await(await api('local')).json();render();return}const data=await (await api('files')).json();
+ files=data.files;rev=data.rev;txt('space',bytes(data.free)+' free');
+ if(!files[parent]||files[parent].trash)parent=root;
+ $('pair').hidden=true;$('library').hidden=false;render();
+}
+$('pin').oninput=e=>{
+ const a=e.target,pos=a.selectionStart;
+ const digits=a.value.replace(/\D/g,'').slice(0,5);
+ const before=a.value.slice(0,pos).replace(/\D/g,'').length;
+ a.value=digits.slice(0,2)+(digits.length>2?' ':'')+digits.slice(2);
+ const caret=before+(before>2?1:0);
+ a.setSelectionRange(caret,caret);
+};
+$('pair').onsubmit=e=>{e.preventDefault();run(async()=>{
+ const pin=$('pin').value.replace(' ','');$('pin').value='';
+ token=await (await api('login','POST',{'X-Code':pin})).text();
+ $('pair').hidden=true;$('library').hidden=false;await refresh();
+})};
+function go(id,bin=false){local=0;txt('note','');parent=id;trash=bin;$('search').value='';render()}
+function chain(id){let path=[];while(files[id]&&!path.includes(id)){path.unshift(id);id=files[id].parent}return path}
+function render(){
+ const area=local===1?'saved':local===2?'drafts':trash?'trash':'all';
+ for(const id of ['all','saved','drafts','trash'])$(id).setAttribute('aria-current',String(id===area));
+ const section=$(area).textContent;
+ txt('page',section);document.title='ZMarkable Web · '+section;
+ const hint='Search '+section.toLowerCase();
+ $('search').placeholder=hint;$('search').setAttribute('aria-label',hint);$('help').hidden=!!local||trash;
+ const q=$('search').value.trim().toLowerCase(),trail=$('trail');
+ $('add').hidden=$('folder').hidden=!!local||trash||!!q;
+ trail.hidden=!local&&!trash&&!q&&parent===root;
+ trail.replaceChildren(button('Library',()=>go(root)));
+ if(local)trail.replaceChildren("Saved on this tablet · Open for preview and export");
+ else if(trash)trail.append(' / Trash');
+ else if(q)trail.append(' / Search results');
+ else for(const i of chain(parent))trail.append(' / ',button(files[i].name,()=>go(i),'crumb'));
+ let list=local?localFiles.filter(f=>f.local===local&&f.name.toLowerCase().includes(q)):files.filter(f=>!!f.trash===trash&&(trash||q||f.parent===parent)&&f.name.toLowerCase().includes(q));
+ const mode=$('order').value;
+ list.sort((a,b)=>(b.kind===1)-(a.kind===1)||(mode==='Size'?b.size-a.size:mode==='Type'?a.kind-b.kind:0)||a.name.localeCompare(b.name));
+ txt('info',list.length+' item'+(list.length===1?'':'s'));
+ const rows=$('rows');rows.replaceChildren();
+ if(!list.length){const empty=el('div',q?'No matching items':trash?'Trash is empty':local?'No saved sheets':'Drop a book here to get started');empty.id='empty';rows.append(empty)}
+ for(const f of list){
+  const row=el('div','','row'),dir=f.kind===1;
+  const more=button('',()=>f.local?openNote(f):menu(f),'more');icon(more,f.local?'Open notebook':'More');
+  more.setAttribute('aria-label',(f.local?'Open ':'Actions for ')+f.name);
+  const tag=el('span',types[f.kind]||'File','tag');
+  icon(tag,dir?'Folder':f.local===2?'Pen':f.kind===2?'Note':f.kind===3?'File':'Book');
+  row.append(tag,button(f.name,()=>dir&&!trash?go(f.id):f.kind===2&&!trash?openNote(f):menu(f),'title'),el('small',dir?'':f.missing?'Offline copy missing':bytes(f.size)),more);rows.append(row);
+ }
+}
+function modal(title){txt('heading',title);$('fields').replaceChildren();$('confirm').hidden=true;if(!$('dialog').open)$('dialog').showModal();return $('fields')}
+function menu(f){
+ const pane=modal(f.name);pane.append(el('p',(types[f.kind]||'File')+' · '+bytes(f.size)+' · '+['Library',...chain(f.parent).map(i=>files[i].name)].join(' / ')));
+ if(!trash&&f.kind===2)pane.append(button('Open notebook',()=>{$('dialog').close();openNote(f)}));
+ if(!trash&&f.kind>=3&&!f.missing)pane.append(button('Download',()=>run(async()=>{
+  $('dialog').close();const blob=await (await api('download','GET',{'X-Id':f.id})).blob();
+  const a=el('a','');a.href=URL.createObjectURL(blob);let ext='.'+types[f.kind].toLowerCase();a.download=f.name+(f.name.toLowerCase().endsWith(ext)?'':ext);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ })));
+ for(const op of trash?['Restore']:['Rename','Move',...(f.kind===1?[]:['Copy']),'Trash'])pane.append(button(op,()=>edit(op,f),op==='Trash'?'danger':'' ));
+}
+function edit(op,f){
+ const pane=modal(op==='Folder'?'New folder':op+' · '+f.name),name=el('input',''),dest=el('select','');
+ if(['Folder','Rename','Copy'].includes(op)){
+  name.value=op==='Folder'?'':(op==='Copy'?'Copy of ':'')+f.name;name.required=true;name.maxLength=95;name.setAttribute('aria-label','Name');pane.append(name);name.focus();name.select()
+ }
+ if(['Move','Copy'].includes(op)){
+  dest.add(new Option('Library',root));
+  for(const d of files.filter(d=>d.kind===1&&!d.trash&&!chain(d.id).includes(f.id)))dest.add(new Option(chain(d.id).map(i=>files[i].name).join(' / '),d.id));
+  dest.value=String(f.parent);dest.setAttribute('aria-label','Destination');pane.append(dest)
+ }
+ if(op==='Trash')pane.append(el('p','Move to local trash? You can restore it later.'));
+ $('confirm').classList.toggle('danger',op==='Trash');$('confirm').hidden=false;txt('confirm',op==='Folder'?'Create':op);
+ $('edit').onsubmit=e=>{e.preventDefault();run(async()=>{
+  $('dialog').close();
+  await api(op.toLowerCase(),'POST',{'X-Name':encodeURIComponent(name.value.trim()),'X-Id':f?.id??root,'X-Dest':dest.value||parent});
+  await refresh();$('note').className='good';txt('note',({Move:'Moved',Rename:'Renamed',Copy:'Copied',Trash:'Moved to Trash',Restore:'Restored',Folder:'Folder created'})[op]);
+ })};
+}
+$('cancel').onclick=()=>$('dialog').close();
+$('folder').onclick=()=>edit('Folder');$('refresh').onclick=()=>run(refresh);
+$('search').oninput=$('order').onchange=render;$('trash').onclick=()=>go(root,true);$('all').onclick=()=>go(root);
+for(const [id,n] of [['saved',1],['drafts',2]])$(id).onclick=()=>run(async()=>{local=n;trash=false;$('search').value='';await refresh()});
+$('ssh').onclick=()=>$('pub').click();
+$('pub').onchange=()=>{
+ const file=$('pub').files[0];$('pub').value='';if(!file)return;
+ run(async()=>{
+ if(!/\.pub$/i.test(file.name)||file.size>8192)throw Error('Choose a single RSA .pub file.');
+ const key=/^ssh-rsa +([a-zA-Z0-9+/]+=*)(?:[ \t]+[^\r\n]*)?$/.exec((await file.text()).trim());
+ if(!key)throw Error('Choose an OpenSSH RSA public key. Keep private keys on your computer.');
+ const sha=await crypto.subtle.digest('SHA-256',Uint8Array.from(atob(key[1]),s=>s.charCodeAt(0)));
+ const fp=btoa(String.fromCharCode(...new Uint8Array(sha))).replace(/=+$/,'');
+ const reply=await(await api('ssh-key','POST',{'X-Name':key[1]})).text();
+ if(fp!==reply)throw Error('Fingerprint mismatch. Reject this key on your tablet.');
+ txt('note','SHA256:'+fp+' — Compare on tablet in Settings → Remote access → Review incoming key within 3 minutes.');
+ });
+};
+$('logout').onclick=()=>run(async()=>{try{await api('logout','POST')}finally{reset();txt('note','Turn Web off and on to pair again.')}});
+function upload(batch){if(!token||trash||local||$("search").value.trim()||$("viewer").open||$("dialog").open||!batch.length)return;run(async()=>{
+ let i=0;const progress=$('progress');progress.hidden=false;progress.max=batch.length;
+ for(const f of batch){
+  progress.value=i;txt('note','Checking '+(++i)+' of '+batch.length+' · '+f.name);
+  await api('book','PUT',{'X-Name':encodeURIComponent(f.name),'X-Dest':parent},f);
+  await refresh()
+ }
+ $('note').className='good';txt('note','Saved to Library · '+i)
+})}
+$('add').onclick=()=>$('picker').click();$('picker').onchange=e=>{upload([...e.target.files]);e.target.value=''};
+document.ondragover=e=>{e.preventDefault();document.body.classList.add('drop')};
+document.ondragleave=()=>document.body.classList.remove('drop');
+document.ondrop=e=>{e.preventDefault();document.body.classList.remove('drop');upload([...e.dataTransfer.files])};
+
+
+// Updated by tools/solid-icons.py --web.
+const icons={
+ "SSH key":"M15 1a8 8 0 0 0-7.5 10.8L1 18.3V23h5v-3h3v-3h2l1.5-1.5A7.6 7.6 0 1 0 15 1Zm2 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4Z",
+ "Library": "M2 3H7V22H2Z M3 6H6V8H3Z M9 2H13V22H9Z M14 5L18.5 4L23 21L18.5 22Z",
+ "Local notes": "M4 2Q4 1 6 1H19Q21 1 21 3V21Q21 23 19 23H6Q4 23 4 21Z M7 2V22H8.5V2Z M11 6V8H18V6Z",
+ "Drafts": "M2 3h4v4h-4Z M8 3h14v4H8Z M2 10h4v4h-4Z M8 10h14v4H8Z M2 17h4v4h-4Z M8 17h14v4H8Z",
+ "Trash": "M2 4H8V2H16V4H22V7H2Z M4 9H20L18 22H6Z M8 11L9 20H10.5L10 11Z M14 11L13.5 20H15L16 11Z",
+ "Mirror": "M1 3H23V18H14V20H19V22H5V20H10V18H1Z M4 6H20V15H4Z",
+ "Rename": "M2 22L3.5 15L15 3.5L20.5 9L9 20.5Z M5 16L4.5 19.5L8 19Z M16.5 2L17.5 1Q19 0 20 1L23 4Q24 5 23 6L22 7Z",
+ "Copy": "M2 2H16V5H5V16H2Z M7 7H22V22H7Z",
+ "Restore": "M1 10L10 2V7Q23 7 23 22Q20 13 10 13V18Z",
+ "Open notebook": "M3 4H10V7H6V18H17V14H20V21H3Z M12 2H22V12H19V7L11 15L9 13L17 5H12Z",
+ "Folder": "M1 6Q1 4 3 4H9L12 7H21Q23 7 23 9V19Q23 21 21 21H3Q1 21 1 19Z M3 9V10.5H21V9Z",
+ "Upload": "M2 15H5V19H19V15H22V22H2Z M3 10L12 1L21 10H14V17H10V10Z",
+ "Search": "M17 14L23 20L20 23L14 17A8.5 8.5 0 1 1 17 14Z M15 10A5 5 0 1 0 5 10A5 5 0 1 0 15 10Z",
+ "Sync": "M1 11A11 11 0 0 1 19 4L22 1V10H13L16 7A7 7 0 0 0 5 11Z M23 13A11 11 0 0 1 5 20L2 23V14H11L8 17A7 7 0 0 0 19 13Z",
+ "File": "M4 1H14L21 8V23H4Z M13 2V9H20Z M7 12H18V14H7Z M7 16H15V18H7Z",
+ "Close": "M2 5L5 2L12 9L19 2L22 5L15 12L22 19L19 22L12 15L5 22L2 19L9 12Z",
+ "Left": "M5 12L15 2L18 5L11 12L18 19L15 22Z",
+ "Right": "M19 12L9 2L6 5L13 12L6 19L9 22Z",
+ "More": "M1 12a2.45 2.45 0 1 0 4.9 0a2.45 2.45 0 1 0-4.9 0M9.55 12a2.45 2.45 0 1 0 4.9 0a2.45 2.45 0 1 0-4.9 0M18.1 12a2.45 2.45 0 1 0 4.9 0a2.45 2.45 0 1 0-4.9 0",
+ "Note": "M4 2Q4 1 6 1H19Q21 1 21 3V21Q21 23 19 23H6Q4 23 4 21Z M7 2V22H8.5V2Z M11 6V8H18V6Z",
+ "Pen": "M2 22L3.5 15L15 3.5L20.5 9L9 20.5Z M5 16L4.5 19.5L8 19Z M16.5 2L17.5 1Q19 0 20 1L23 4Q24 5 23 6L22 7Z",
+ "Book": "M1 4Q6 2 11 5V22Q6 19 1 21Z M23 4Q18 2 13 5V22Q18 19 23 21Z",
+ "Disconnect": "M2 2H12V5H5V19H12V22H2Z M8 10H16V6L23 12L16 18V14H8Z",
+ "Download": "M2 15H5V19H19V15H22V22H2Z M10 2H14V9H20L12 17L4 9H10Z",
+ "Fit": "M2 2H10V5H5V10H2Z M14 2H22V10H19V5H14Z M2 14H5V19H10V22H2Z M19 14H22V22H14V19H19Z",
+ "Move": "M1 4H9L12 7H23V21H1Z M5 13H13V10L19 14L13 18V15H5Z"
+};
+function icon(b,key){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('class','icon');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');
+ const line=document.createElementNS(svg.namespaceURI,'path');line.setAttribute('d',icons[key]);svg.append(line);b.prepend(svg)
+}
+for(const b of document.querySelectorAll('aside button,[data-icon]'))icon(b,b.dataset.icon||b.textContent);
+for(const [id,key] of Object.entries({pdf:'File',source:'Download',closeView:'Close',prev:'Left',next:'Right'}))icon($(id),key);
+function zoomLabel(){
+ const zoomed=canvas.classList.contains('zoom');
+ txt('zoom',zoomed?'Fit':'Actual size');icon($('zoom'),zoomed?'Fit':'Search')
+}
+function save(data,name){
+ const a=el('a','');a.href=URL.createObjectURL(data);a.download=name.replace(/[\\/:]/g,'-');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+const bytesOf=s=>new TextEncoder().encode(s);
+function le(...args){
+ const a=[];for(let [n,v] of args)while(n--){a.push(v&255);v>>>=8}return Uint8Array.from(a)
+}
+function archive(entries){
+ const body=[],dir=[];let offset=0;
+ for(const [name,data] of entries){
+  let crc=-1;for(const byte of data){crc^=byte;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+  const fn=bytesOf(name),common=le([2,20],[2,2048],[2,0],[2,0],[2,33],[4,~crc],[4,data.length],[4,data.length],[2,fn.length],[2,0]);
+  const head=le([4,0x04034b50]);body.push(head,common,fn,data);
+  dir.push(le([4,0x02014b50],[2,20]),common,le([2,0],[2,0],[2,0],[4,0],[4,offset]),fn);
+  offset+=head.length+common.length+fn.length+data.length;
+  if(offset>=4294967295)throw Error('Archive too large')
+ }
+ return new Blob([...body,...dir,le([4,0x06054b50],[4,0],[2,entries.length],[2,entries.length],[4,dir.reduce((a,b)=>a+b.length,0)],[4,offset],[2,0])],{type:'application/zip'})
+}
+const palette=[[193,108,136],[131,137,69],[67,86,143],[87,148,169],[186,75,54],[220,174,55]];
+function paint(data,w,h,canvas){
+ const ctx=canvas.getContext('2d'),img=ctx.createImageData(w,h),p=img.data;
+ let i=0,k=0;while(i<data.length){
+  const cmd=data[i++],n=(cmd&127)+1;
+  if(i+(cmd>=128?1:n)>data.length||k+4*n>p.length)throw Error('Invalid frame');
+  for(let j=0;j<n;j++){
+   const v=data[i+(cmd>=128?0:j)],rgb=palette[v-241];
+   p[k++]=rgb?rgb[0]:255-v;p[k++]=rgb?rgb[1]:255-v;p[k++]=rgb?rgb[2]:255-v;p[k++]=255
+  }
+  i+=cmd>=128?1:n
+ }
+ if(k!==p.length)throw Error('Incomplete frame');
+ canvas.width=w;canvas.height=h;ctx.putImageData(img,0,0)
+}
+let current=null,frame=0,viewerId=0,timer=0,gesture=null;
+const canvas=$('sheet'),message=v=>txt('feedback',v);
+function closeViewer(){
+ ++viewerId;current=null;gesture=null;frame=0;clearTimeout(timer);canvas.width=1;$('viewer').close();
+ $('control').checked=false;canvas.className='';zoomLabel()
+}
+$('viewer').oncancel=e=>{e.preventDefault();closeViewer()};$('closeView').onclick=closeViewer;
+$('zoom').onclick=()=>{canvas.classList.toggle('zoom');zoomLabel()};
+function viewer(name,mirror){
+ closeViewer();txt('docname',name);message('Loading…');txt('counter','');canvas.setAttribute('aria-label',name);
+ for(const id of ['pdf','source','prev','next'])$(id).hidden=mirror;
+ $('controls').hidden=!mirror;$('viewer').showModal();return viewerId;
+}
+function noteHeaders(f,i=0){return {'X-Id':f.id,'X-Revision':f.local?f.seq:f.rev,'X-Dest':i}}
+async function readPage(f,i,dst){
+ const res=await api(f.local?'local-page':'page','GET',noteHeaders(f,i));
+ const data=new Uint8Array(await res.arrayBuffer());
+ if(f!==current)throw Error('Closed');
+ paint(data,f.local?1620:1440,f.local?1976:1800,dst)
+}
+function noteTask(fn){
+ const f=current;if(!f||f.busy)return;f.busy=true;
+ $('pdf').disabled=$('source').disabled=$('prev').disabled=$('next').disabled=true;
+ fn(f).catch(e=>{if(f===current)message(e.message)}).finally(()=>{
+  f.busy=false;if(f!==current)return;
+  $('pdf').disabled=!f.pages;$('source').disabled=!f.parts.length;
+  $('prev').disabled=f.index<=0;$('next').disabled=f.index+1>=f.pages
+ })
+}
+async function showPage(f,i){
+ f.index=i;txt('counter',(i+1)+' / '+f.pages);canvas.width=1;
+ message('Opening page…');await readPage(f,i,canvas);
+ message(f.local?'Last saved viewport · Ink only. ZIP includes the full saved record.':'Handwriting preview · PDF includes rendered ink pages only.')
+}
+function openNote(item){
+ viewer(item.name,false);current={...item,rev,index:0,pages:1,parts:['sheet.zmn']};
+ noteTask(async f=>{
+  if(!f.local){
+   f.parts=[];f.pages=0;
+   Object.assign(f,await(await api('notebook','GET',noteHeaders(f))).json());
+   if(f!==current)return;
+  }
+  if(!f.pages){message('No local handwriting pages. Download available source files as ZIP.');return}
+  await showPage(f,0)
+ })
+}
+$('prev').onclick=()=>noteTask(f=>showPage(f,f.index-1));$('next').onclick=()=>noteTask(f=>showPage(f,f.index+1));
+$('source').onclick=()=>noteTask(async f=>{
+ const entries=[];
+ for(let i=0;i<f.parts.length;i++){
+  message('Downloading source '+(i+1)+' / '+f.parts.length);
+  const r=await api(f.local?'local-source':'part','GET',noteHeaders(f,i));
+  entries.push([f.parts[i],new Uint8Array(await r.arrayBuffer())]);if(f!==current)return
+ }
+ if(f.local)entries.push(['note.json',bytesOf(JSON.stringify({name:f.name,paper:f.paper,slot:f.id,revision:f.seq}))]);
+ save(archive(entries),f.name+'.zip');message('Source archive ready')
+});
+$('pdf').onclick=()=>noteTask(async f=>{
+ const pieces=[],offset=[0],stage=el('canvas','');let pos=0;
+ function add(s){pieces.push(s);pos+=typeof s==='string'?s.length:s.size}
+ function obj(n,s){offset[n]=pos;add(n+' 0 obj\n'+s)}
+ add('%PDF-1.4\n');obj(1,'<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+ obj(2,'<< /Type /Pages /Count '+f.pages+' /Kids ['+Array.from({length:f.pages},(_,i)=>(3+3*i)+' 0 R').join(' ')+'] >>\nendobj\n');
+ for(let i=0;i<f.pages;i++){
+  message('Rendering '+(i+1)+' / '+f.pages);await readPage(f,i,stage);
+  const jpg=await new Promise(ok=>stage.toBlob(ok,'image/jpeg',.97));
+  if(!jpg||f!==current)throw Error('Export stopped');
+  const w=540,h=Math.round(w*stage.height/stage.width),n=3+3*i,draw='q '+w+' 0 0 '+h+' 0 0 cm /Ink Do Q\n';
+  obj(n,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+w+' '+h+'] /Resources << /XObject << /Ink '+(n+1)+' 0 R >> >> /Contents '+(n+2)+' 0 R >>\nendobj\n');
+  obj(n+1,'<< /Type /XObject /Subtype /Image /Width '+stage.width+' /Height '+stage.height+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+jpg.size+' >>\nstream\n');
+  add(jpg);add('\nendstream\nendobj\n');obj(n+2,'<< /Length '+draw.length+' >>\nstream\n'+draw+'endstream\nendobj\n')
+ }
+ const x=pos;add('xref\n0 '+offset.length+'\n0000000000 65535 f \n');
+ for(const n of offset.slice(1))add(String(n).padStart(10,'0')+' 00000 n \n');
+ add('trailer\n<< /Size '+offset.length+' /Root 1 0 R >>\nstartxref\n'+x+'\n%%EOF\n');
+ save(new Blob(pieces,{type:'application/pdf'}),f.name+'.pdf');message('PDF ready')
+});
+async function stream(id){
+ if(id!==viewerId)return;
+ try{
+  const res=await api('frame','GET',{'X-Revision':frame}),data=new Uint8Array(await res.arrayBuffer());
+  if(id!==viewerId)return;
+  const seq=new DataView(data.buffer).getUint32(0,true);
+  if(data.length>4)paint(data.subarray(4),810,1080,canvas);
+  frame=seq;message($('control').checked?'Control on · Click or swipe to navigate':'Live · View only')
+ }catch(e){if(id!==viewerId)return;frame=0;canvas.width=1;message(e.message)}
+ if(id===viewerId)timer=setTimeout(()=>stream(id),300)
+}
+$('mirror').onclick=()=>stream(viewer('Screen mirror',true));
+function point(e){
+ const b=canvas.getBoundingClientRect();
+ return [Math.max(0,Math.min(1619,Math.floor((e.clientX-b.left)*1620/b.width))),Math.max(0,Math.min(2159,Math.floor((e.clientY-b.top)*2160/b.height)))]
+}
+canvas.onpointerdown=e=>{
+ if(frame&&$('control').checked&&e.isPrimary){gesture=[frame,...point(e)];canvas.setPointerCapture(e.pointerId)}
+};
+canvas.onpointercancel=()=>gesture=null;
+canvas.onpointerup=async e=>{
+ if(!gesture||!$('control').checked||!e.isPrimary)return;
+ const [seq,x,y]=gesture;gesture=null;
+ if(seq!==frame)return;
+ try{await api('touch','POST',{'X-Revision':seq,'X-Name':[x,y,...point(e)].join(',')})}catch(err){message(err.message)}
+};
+</script></html>

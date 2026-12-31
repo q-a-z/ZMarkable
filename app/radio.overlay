@@ -1,0 +1,77 @@
+/* Ferrari. USDHC1 (eMMC) is deliberately absent. */
+&gpio2 { status = "okay"; };
+/ {
+ chosen { zephyr,bt-hci = &hci3; zephyr,entropy = &bt_rng; };
+ bt_rng: bt-rng { compatible = "zephyr,bt-hci-entropy"; };
+ radio_clk: radio-clock { compatible = "remarkable,ferrari-radio-clock"; #clock-cells = <1>; };
+ radio_sdio: sdhc@30b50000 {
+  zephyr,deferred-init;
+  compatible = "nxp,imx-usdhc";
+  reg = <0x30b50000 0x10000>;
+  interrupts = <GIC_SPI 23 IRQ_TYPE_LEVEL IRQ_DEFAULT_PRIORITY>;
+  interrupt-parent = <&gic>;
+  clocks = <&radio_clk 0>;
+  min-bus-freq = <400000>;
+  max-bus-freq = <25000000>;
+  non-removable;
+  pinctrl-0 = <&radio_sd>;
+  pinctrl-names = "default";
+  wifi0: wifi {
+   compatible = "nxp,wifi";
+   ext1-pwren-gpios = <&gpio1 6 GPIO_ACTIVE_HIGH>;
+   sd-gpios = <&gpio2 19 GPIO_ACTIVE_LOW>;
+   wakeup-gpios = <&gpio1 8 GPIO_ACTIVE_HIGH>;
+  };
+ };
+};
+&uart3 {
+ zephyr,deferred-init;
+ status = "okay";
+ current-speed = <115200>;
+ pinctrl-0 = <&radio_uart>;
+ pinctrl-names = "default";
+ hci3: bluetooth {
+  zephyr,deferred-init;
+  compatible = "zephyr,bt-hci-uart";
+  module {
+   compatible = "nxp,bt-hci-uart";
+   /* The UART loader must never drop the shared power supply or SD2 reset. */
+   sdio-reset-gpios = <&gpio4 5 GPIO_ACTIVE_HIGH>;
+   w-disable-gpios = <&gpio1 9 GPIO_ACTIVE_HIGH>;
+   hci-operation-speed = <115200>;
+   hw-flow-control;
+   fw-download-primary-speed = <115200>;
+   fw-download-secondary-speed = <1000000>;
+   fw-download-secondary-flowcontrol;
+  };
+ };
+};
+&pinctrl {
+ radio_sd: radio_sd {
+  group0 {
+   pinmux = <&iomuxc_sd2_clk_usdhc_clk_usdhc2_clk>;
+   input-schmitt-enable;
+   drive-strength = "x1"; slew-rate = "slow";
+  };
+  group1 {
+   pinmux = <&iomuxc_sd2_cmd_usdhc_cmd_usdhc2_cmd>,
+     <&iomuxc_sd2_data0_usdhc_data_usdhc2_data0>,
+     <&iomuxc_sd2_data1_usdhc_data_usdhc2_data1>,
+     <&iomuxc_sd2_data2_usdhc_data_usdhc2_data2>,
+     <&iomuxc_sd2_data3_usdhc_data_usdhc2_data3>;
+   bias-pull-up;
+   input-schmitt-enable;
+   drive-strength = "x1"; slew-rate = "slow";
+  };
+ };
+ radio_uart: radio_uart {
+  group0 {
+   pinmux = <&iomuxc_ecspi1_sclk_uart_rx_uart3_rx>,
+    <&iomuxc_ecspi1_mosi_uart_tx_uart3_tx>,
+    <&iomuxc_ecspi1_miso_uart_cts_b_uart3_cts_b>,
+    <&iomuxc_ecspi1_ss0_uart_rts_b_uart3_rts_b>;
+   input-schmitt-enable;
+   drive-strength = "x1"; slew-rate = "slow";
+  };
+ };
+};

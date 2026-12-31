@@ -1,0 +1,2 @@
+# The code is indented with tabs, like U-Boot and the kernel.
+hard_tabs = true
